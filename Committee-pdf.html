@@ -2,64 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Ayaz Melo 2026 - Committee Lists</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayaz Melo 2026 - Committees</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
 body {
-    margin: 0;
-    padding: 25px;
     font-family: Arial, sans-serif;
-    background: #f3f4f6;
-    color: #17243b;
-}
-
-.header {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.header h1 {
+    background: #f4f4f4;
+    padding: 20px;
     color: #172b4d;
-    margin-bottom: 5px;
 }
 
-.header p {
-    color: #a65c32;
-    font-weight: bold;
+header {
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    color: #172b4d;
 }
 
 .committee {
     background: white;
-    padding: 25px;
-    margin: 25px auto;
     max-width: 1100px;
+    margin: 25px auto;
+    padding: 20px;
     border: 1px solid #ddd;
-    border-radius: 8px;
 }
 
-.committee h2 {
+h2 {
     text-align: center;
     background: #d9a16e;
-    color: #17243b;
     padding: 14px;
-    margin-top: 0;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 th, td {
     border: 1px solid #777;
-    padding: 10px 6px;
+    padding: 9px 5px;
     text-align: center;
 }
 
@@ -68,57 +53,25 @@ th {
     color: white;
 }
 
-tr:nth-child(even) {
-    background: #f5f5f5;
-}
-
 button {
     background: #172b4d;
     color: white;
-    border: none;
-    padding: 11px 20px;
-    border-radius: 5px;
+    border: 0;
+    padding: 12px 22px;
+    margin: 15px;
     cursor: pointer;
-    margin: 15px 5px;
-    font-weight: bold;
-}
-
-button:hover {
-    background: #a65c32;
+    border-radius: 5px;
 }
 
 @media print {
-    body {
-        background: white;
-        padding: 0;
-    }
-
-    .no-print {
-        display: none !important;
-    }
-
-    .committee {
-        display: none;
-        border: none;
-        margin: 0;
-        padding: 10px;
-    }
-
-    .committee.print-active {
-        display: block;
-    }
+    body { background: white; padding: 0; }
+    .no-print { display: none !important; }
+    .committee { display: none; border: none; }
+    .committee.active { display: block; }
 
     @page {
         size: A4 landscape;
-        margin: 12mm;
-    }
-
-    table {
-        font-size: 11px;
-    }
-
-    th, td {
-        padding: 9px 5px;
+        margin: 10mm;
     }
 }
 </style>
@@ -126,112 +79,118 @@ button:hover {
 
 <body>
 
-<div class="header no-print">
+<header class="no-print">
     <h1>AYAZ MELO 2026</h1>
-    <p>19–21 December 2026</p>
-    <h3>Committee Wise Volunteer Lists</h3>
-</div>
+    <h3>19–21 DECEMBER 2026</h3>
+    <p>OFFICIAL VOLUNTEER COMMITTEE LISTS</p>
+</header>
 
 <div id="app"></div>
 
 <script>
 
+/*
+DATA FORMAT:
+Name, Father's Name, Mobile, Original Selected Serial
+Only verified matches are populated.
+*/
+
 const committees = {
 
 "STAGE COMMITTEE": [
-["01","Sumaiya Mughal","","","","Stage Committee"],
-["02","Mahesh Kumar","","","","Stage Committee"],
-["03","Ali Nawaz","","","67","Stage Committee"],
-["04","Noor udiin","","","65","Stage Committee"],
-["05","Ali raza","","","03","Stage Committee"],
-["06","Haseeb","","","22","Stage Committee"],
-["07","Madan","","","29","Stage Committee"],
-["08","Zubair","","","24","Stage Committee"],
-["09","Kamlesh","","","125","Stage Committee"],
-["10","Muneer Ali","","","75","Stage Committee"],
-["11","Parvesh","","","107","Stage Committee"],
-["12","Danish","","","Second Phase","Stage Committee"],
-["13","Kanwal Gul","","","87","Stage Committee"]
+["Sumaiya Mughal","Muhammad Hanif","0327-2794081","123"],
+["Mahesh Kumar","Isser Dass","0341-2693771","1"],
+["Ali Nawaz","Anwar Ali","0318-0846639","152"],
+["Noor udiin","Noor Muhammad","0370-2753310","150"],
+["Ali raza","Muhammad Waryam","0320-8284175","3"],
+["Haseeb","","",""],
+["Madan","Amolakh das","0346-2089243","48"],
+["Zubair","","",""],
+["Kamlesh","Saroop Chand","0345-1852604","269"],
+["Muneer Ali","","",""],
+["Parvesh","Bhutto","0342-1825063","280"],
+["Danish","Lakho","0323-6953907","57"],
+["Kanwal Gul","Sarwan Kumar","0348-1801112","217"]
 ],
 
 "MUMTAZ MIRZA COMMITTEE": [
-["01","Sultan","","","","Mumtaz Mirza Committee"],
-["02","Aftab","","","","Mumtaz Mirza Committee"],
-["03","Raj Kumar","","","109","Mumtaz Mirza Committee"],
-["04","Umaid Ali","","","111","Mumtaz Mirza Committee"],
-["05","Azam","","","184","Mumtaz Mirza Committee"],
-["06","Bhesham","","","146","Mumtaz Mirza Committee"],
-["07","Sagar","","","Second Phase","Mumtaz Mirza Committee"],
-["08","Safeer Hussain","","","Second Phase","Mumtaz Mirza Committee"],
-["09","Fida Hussaiin","","","180","Mumtaz Mirza Committee"],
-["10","Hero Mal","","","137","Mumtaz Mirza Committee"],
-["11","Suneel Kumar","","","181","Mumtaz Mirza Committee"],
-["12","Sana","","","Second Phase","Mumtaz Mirza Committee"],
-["13","Shakeel","","","18","Mumtaz Mirza Committee"],
-["14","Urooj","","","","Mumtaz Mirza Committee"]
+["Sultan","Mumtaz Ali","0315-3329329","84"],
+["Aftab","","",""],
+["Raj Kumar","Soomji","0347-3124675","284"],
+["Umaid Ali","","",""],
+["Azam","","",""],
+["Bhesham","Chatro","0346-3927002","439"],
+["Sagar","","",""],
+["Safeer Hussain","","",""],
+["Fida Hussaiin","","",""],
+["Hero Mal","Tamachi Mal","0343-3911978","389"],
+["Suneel Kumar","Pirbhoo","0309-3008284","107"],
+["Sana","","",""],
+["Shakeel","","",""],
+["Urooj","","",""]
 ],
 
 "STALL COMMITTEE": [
-["01","Zameer Hussain","","","","Stall Committee"],
-["02","M. Tahir","","","","Stall Committee"],
-["03","Muzamil Hussain","","","Second Phase","Stall Committee"],
-["04","Sadaqat","","","76","Stall Committee"],
-["05","Yashpal","","","206","Stall Committee"],
-["06","Abhijeet","","","137","Stall Committee"],
-["07","Muzamil","","","152","Stall Committee"]
+["Zameer Hussain","","",""],
+["M. Tahir","Abdul Sami","0313-3038137","431"],
+["Muzamil Hussain","","",""],
+["Sadaqat","Muhammad Alaf","0340-3595829","180"],
+["Yashpal","","",""],
+["Abhijeet","","",""],
+["Muzamil","Younis","0306-3525339","447"]
 ],
 
 "RECEPTION COMMITTEE": [
-["01","Niaz Rahookro","","","","Reception Committee"],
-["02","Dua Komal Hamirani","","","","Reception Committee"],
-["03","Javed Ali","","","9","Reception Committee"],
-["04","Gaffar Ali","","","61","Reception Committee"],
-["05","Syed Muzamil","","","10","Reception Committee"],
-["06","Abdul Salam","","","45","Reception Committee"],
-["07","Shakeel Ahmed","","","141","Reception Committee"],
-["08","Dev Kumar","","","147","Reception Committee"],
-["09","Shoaib Ahmed","","","63","Reception Committee"]
+["Niaz Rahookro","Muhammad Mithan","0343-8222508","331"],
+["Dua Komal Hamirani","Reejhoo","0333-3781813","76"],
+["Javed Ali","","",""],
+["Gaffar Ali","Ghulam hyder","0348-4886420","128"],
+["Syed Muzamil","Ghulam nabi shah","0314-2602547","10"],
+["Abdul Salam","Muhammad idrees","0307-3315432","86"],
+["Shakeel Ahmed","","",""],
+["Dev Kumar","Soorto ji","0348-3977056","441"],
+["Shoaib Ahmed","Izat Khan","0307-1646210","130"]
 ],
 
 "REGISTRATION COMMITTEE": [
-["01","Kainaat Hamirani","","","","Registration Committee"],
-["02","Humraz","","","","Registration Committee"],
-["03","Farman","","","81","Registration Committee"],
-["04","Amjad","","","28","Registration Committee"],
-["05","Umer Ali","","","69","Registration Committee"],
-["06","Vishal Kumar","","","134","Registration Committee"],
-["07","Riaz","","","71","Registration Committee"],
-["08","Dolat","","","15","Registration Committee"],
-["09","Bharat Kumar","","","156","Registration Committee"],
-["10","Aneel Kumar","","","78","Registration Committee"]
+["Kainaat Hamirani","Hamirani","0337-8007999","34"],
+["Humraz","","",""],
+["Farman","Zulfiqar Ali","0336-8055884","191"],
+["Amjad","Mashooque Ali","0325-5790370","47"],
+["Umer Ali","Soulat Ahmed","0333-2771046","157"],
+["Vishal Kumar","","",""],
+["Riaz","","",""],
+["Dolat Kumar","","",""],
+["Bharat Kumar","Chetan","0324-3492036","465"],
+["Aneel Kumar","Peero Mal","0348-2244996","183"]
 ],
 
 "HALL MANAGEMENT COMMITTEE": [
-["01","Mumtaz","","","","Hall Management Committee"],
-["02","Azhar Hussain","","","150","Hall Management Committee"],
-["03","Farhan","","","94","Hall Management Committee"],
-["04","Awaish","","","129","Hall Management Committee"],
-["05","Dolat","","","84","Hall Management Committee"],
-["06","Aneel Kumar","","","128","Hall Management Committee"],
-["07","Asif Ali","","","151","Hall Management Committee"],
-["08","Suresh","","","77","Hall Management Committee"],
-["09","Hishmat","","","112","Hall Management Committee"],
-["10","Junaid","","","149","Hall Management Committee"],
-["11","Bhavish","","","118","Hall Management Committee"],
-["12","Sikandar","","","02","Hall Management Committee"],
-["13","Preetan","","","34","Hall Management Committee"],
-["14","Shahi Kaloi","","","25","Hall Management Committee"]
+["Mumtaz","","",""],
+["Azhar Hussain","Mazhar Hussain","0349-2102023","445"],
+["Farhan","","",""],
+["Awaish gul","","",""],
+["Dolat","","",""],
+["Aneel Kumar","Peero Mal","0348-2244996","183"],
+["Asif Ali","Muhammad Saleem","0349-2530280","446"],
+["Suresh","","",""],
+["Hishmat","Balhoo Ma","0345-3043285","299"],
+["Junaid","","",""],
+["Bhavish","Satram Das","0370-8623643","322"],
+["Sikandar Ali","Muhammad Essa","0325-2482926","31"],
+["Preetam","Hameero","0343-6901892","61"],
+["Shahi Kaloi","Abdul Sami","0306-8646366","40"]
 ],
 
 "FOOD COMMITTEE": [
-["01","Hubdar","Shahnawaz","0344-2078112","","Food Committee"],
-["02","Aijaz","","","","Food Committee"],
-["03","Khalid khoso","","","","Food Committee"],
-["04","Zaheer","Shahnawaz","0303-6134399","","Food Committee"],
-["05","Sadaqat","","","","Food Committee"],
-["06","Sandesh","","","","Food Committee"],
-["07","Zaheer Rind","","","","Food Committee"],
-["08","Zaheer Junejo","","","","Food Committee"]
+["Hubdar","Shahnawaz","0344-2078112","481"],
+["Aijaz Ali","Abbas Ali","0343-0096409","219"],
+["Khalid khoso","","",""],
+["Zaheer","","",""],
+["Sadaqat Ali","Muhammad Alaf","0340-3595829","180"],
+["Sandesh","","",""],
+["Zaheer Rind","","",""],
+["Zaheer Junejo","","",""]
 ]
 
 };
@@ -242,12 +201,12 @@ Object.entries(committees).forEach(([name, rows], index) => {
 
     const section = document.createElement("section");
     section.className = "committee";
-    section.id = "committee-" + index;
+    section.id = "c" + index;
 
     section.innerHTML = `
         <div style="text-align:center">
             <h1>AYAZ MELO 2026</h1>
-            <h3>19–21 December 2026</h3>
+            <p>19–21 DECEMBER 2026</p>
         </div>
 
         <h2>${name}</h2>
@@ -265,17 +224,22 @@ Object.entries(committees).forEach(([name, rows], index) => {
             </thead>
 
             <tbody>
-                ${rows.map(row => `
+                ${rows.map((r,i) => `
                     <tr>
-                        ${row.map(value => `<td>${value || "—"}</td>`).join("")}
+                        <td>${String(i+1).padStart(2,"0")}</td>
+                        <td>${r[0]}</td>
+                        <td>${r[1] || "Not Verified"}</td>
+                        <td>${r[2] || "Not Verified"}</td>
+                        <td>${r[3] || "Not Verified"}</td>
+                        <td>${name}</td>
                     </tr>
                 `).join("")}
             </tbody>
         </table>
 
         <div class="no-print" style="text-align:center">
-            <button onclick="printCommittee(${index})">
-                Download / Print PDF
+            <button onclick="printPDF(${index})">
+                Download ${name} PDF
             </button>
         </div>
     `;
@@ -283,19 +247,17 @@ Object.entries(committees).forEach(([name, rows], index) => {
     app.appendChild(section);
 });
 
-function printCommittee(index) {
+function printPDF(index) {
 
-    document.querySelectorAll(".committee").forEach(el => {
-        el.classList.remove("print-active");
-    });
+    document.querySelectorAll(".committee")
+        .forEach(x => x.classList.remove("active"));
 
-    document.getElementById("committee-" + index)
-        .classList.add("print-active");
+    document.getElementById("c"+index)
+        .classList.add("active");
 
     window.print();
 }
 
 </script>
-
 </body>
 </html>
