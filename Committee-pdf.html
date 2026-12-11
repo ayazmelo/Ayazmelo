@@ -1,263 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ayaz Melo 2026 - Committees</title>
-
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ayaz Melo 2026 – Committee PDF Builder</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    padding: 20px;
-    color: #172b4d;
-}
-
-header {
-    text-align: center;
-    padding: 20px;
-}
-
-header h1 {
-    color: #172b4d;
-}
-
-.committee {
-    background: white;
-    max-width: 1100px;
-    margin: 25px auto;
-    padding: 20px;
-    border: 1px solid #ddd;
-}
-
-h2 {
-    text-align: center;
-    background: #d9a16e;
-    padding: 14px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-}
-
-th, td {
-    border: 1px solid #777;
-    padding: 9px 5px;
-    text-align: center;
-}
-
-th {
-    background: #172b4d;
-    color: white;
-}
-
-button {
-    background: #172b4d;
-    color: white;
-    border: 0;
-    padding: 12px 22px;
-    margin: 15px;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-@media print {
-    body { background: white; padding: 0; }
-    .no-print { display: none !important; }
-    .committee { display: none; border: none; }
-    .committee.active { display: block; }
-
-    @page {
-        size: A4 landscape;
-        margin: 10mm;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header class="no-print">
-    <h1>AYAZ MELO 2026</h1>
-    <h3>19–21 DECEMBER 2026</h3>
-    <p>OFFICIAL VOLUNTEER COMMITTEE LISTS</p>
-</header>
-
-<div id="app"></div>
-
+:root{--navy:#172b4d;--rust:#a65c32;--gold:#d9a16e}*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:var(--navy);font:15px Arial,sans-serif}.wrap{max-width:1200px;margin:auto;padding:22px}.hero{text-align:center;padding:18px}.hero h1{margin:0;color:var(--navy)}.panel,.committee{background:white;border:1px solid #ddd;border-radius:10px;padding:20px;margin:18px 0}.panel h2{margin-top:0}.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.input{border:1px dashed #9aa5b5;border-radius:8px;padding:14px}.input label{font-weight:bold;display:block;margin-bottom:8px}.input small{display:block;color:#555;margin-top:7px}.btn{background:var(--navy);color:#fff;border:0;padding:11px 17px;border-radius:6px;cursor:pointer;font-weight:bold;margin:5px}.btn:hover{background:var(--rust)}.btn.alt{background:var(--rust)}.status{padding:12px;background:#eef2f7;border-radius:7px;white-space:pre-wrap}.counts{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.pill{background:#eef2f7;padding:7px 10px;border-radius:20px;font-size:12px}.committee h2{text-align:center;background:var(--gold);padding:13px;margin:0 0 14px}.committee-head{text-align:center}.committee-head h1{margin:0}.committee-head p{margin:5px 0 15px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #777;padding:8px 5px;text-align:center}th{background:var(--navy);color:white}tr:nth-child(even){background:#f7f7f7}.tag{font-weight:bold}.tag.overage{color:#9b4c18}.tag.absent{color:#8a5b00}.tag.second{color:#245b8f}.tag.selected{color:#176b3a}.muted{color:#777}.toolbar{text-align:center}.warn{color:#8b2e2e;font-weight:bold}.hide{display:none}
+@media print{body{background:#fff}.wrap{padding:0;max-width:none}.hero,.panel,.toolbar,.no-print{display:none!important}.committee{display:none;border:0;border-radius:0;margin:0;padding:0}.committee.printing{display:block!important;page-break-after:always}.committee h2{print-color-adjust:exact;-webkit-print-color-adjust:exact}th{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:A4 landscape;margin:10mm}}
+</style></head><body><div class="wrap">
+<div class="hero"><h1>AYAZ MELO 2026</h1><p>19–21 December 2026 · Committee-wise Volunteer Lists</p></div>
+<section class="panel no-print"><h2>1. Upload source files</h2><p>Upload the existing source files from your device. The page matches names against the 469 master list, 183 selected list and status list. Files stay in your browser; they are not uploaded anywhere.</p>
+<div class="inputs">
+<div class="input"><label>469 Master List (CSV)</label><input id="master" type="file" accept=".csv,text/csv"><small>AYAZ_VOLUNTEERS_IMPORT.csv</small></div>
+<div class="input"><label>183 Selected Volunteers (PDF or CSV)</label><input id="selected" type="file" accept=".pdf,.csv,text/csv"><small>Original selected serial numbers</small></div>
+<div class="input"><label>Selected / Absent / Rejected / Overage Status (PDF or CSV)</label><input id="status" type="file" accept=".pdf,.csv,text/csv"><small>Combined status list, including Second Phase if listed</small></div>
+</div><div class="toolbar"><button class="btn" id="build">Match & Build Committee Lists</button></div><div id="message" class="status">Waiting for source files.</div>
+<p class="warn">Matching rule: exact normalized name is preferred. Uncertain or duplicate matches are marked for manual review; no guessed father name or phone number is inserted.</p></section>
+<div id="app"></div></div>
 <script>
-
-/*
-DATA FORMAT:
-Name, Father's Name, Mobile, Original Selected Serial
-Only verified matches are populated.
-*/
-
-const committees = {
-
-"STAGE COMMITTEE": [
-["Sumaiya Mughal","Muhammad Hanif","0327-2794081","123"],
-["Mahesh Kumar","Isser Dass","0341-2693771","1"],
-["Ali Nawaz","Anwar Ali","0318-0846639","152"],
-["Noor udiin","Noor Muhammad","0370-2753310","150"],
-["Ali raza","Muhammad Waryam","0320-8284175","3"],
-["Haseeb","","",""],
-["Madan","Amolakh das","0346-2089243","48"],
-["Zubair","","",""],
-["Kamlesh","Saroop Chand","0345-1852604","269"],
-["Muneer Ali","","",""],
-["Parvesh","Bhutto","0342-1825063","280"],
-["Danish","Lakho","0323-6953907","57"],
-["Kanwal Gul","Sarwan Kumar","0348-1801112","217"]
-],
-
-"MUMTAZ MIRZA COMMITTEE": [
-["Sultan","Mumtaz Ali","0315-3329329","84"],
-["Aftab","","",""],
-["Raj Kumar","Soomji","0347-3124675","284"],
-["Umaid Ali","","",""],
-["Azam","","",""],
-["Bhesham","Chatro","0346-3927002","439"],
-["Sagar","","",""],
-["Safeer Hussain","","",""],
-["Fida Hussaiin","","",""],
-["Hero Mal","Tamachi Mal","0343-3911978","389"],
-["Suneel Kumar","Pirbhoo","0309-3008284","107"],
-["Sana","","",""],
-["Shakeel","","",""],
-["Urooj","","",""]
-],
-
-"STALL COMMITTEE": [
-["Zameer Hussain","","",""],
-["M. Tahir","Abdul Sami","0313-3038137","431"],
-["Muzamil Hussain","","",""],
-["Sadaqat","Muhammad Alaf","0340-3595829","180"],
-["Yashpal","","",""],
-["Abhijeet","","",""],
-["Muzamil","Younis","0306-3525339","447"]
-],
-
-"RECEPTION COMMITTEE": [
-["Niaz Rahookro","Muhammad Mithan","0343-8222508","331"],
-["Dua Komal Hamirani","Reejhoo","0333-3781813","76"],
-["Javed Ali","","",""],
-["Gaffar Ali","Ghulam hyder","0348-4886420","128"],
-["Syed Muzamil","Ghulam nabi shah","0314-2602547","10"],
-["Abdul Salam","Muhammad idrees","0307-3315432","86"],
-["Shakeel Ahmed","","",""],
-["Dev Kumar","Soorto ji","0348-3977056","441"],
-["Shoaib Ahmed","Izat Khan","0307-1646210","130"]
-],
-
-"REGISTRATION COMMITTEE": [
-["Kainaat Hamirani","Hamirani","0337-8007999","34"],
-["Humraz","","",""],
-["Farman","Zulfiqar Ali","0336-8055884","191"],
-["Amjad","Mashooque Ali","0325-5790370","47"],
-["Umer Ali","Soulat Ahmed","0333-2771046","157"],
-["Vishal Kumar","","",""],
-["Riaz","","",""],
-["Dolat Kumar","","",""],
-["Bharat Kumar","Chetan","0324-3492036","465"],
-["Aneel Kumar","Peero Mal","0348-2244996","183"]
-],
-
-"HALL MANAGEMENT COMMITTEE": [
-["Mumtaz","","",""],
-["Azhar Hussain","Mazhar Hussain","0349-2102023","445"],
-["Farhan","","",""],
-["Awaish gul","","",""],
-["Dolat","","",""],
-["Aneel Kumar","Peero Mal","0348-2244996","183"],
-["Asif Ali","Muhammad Saleem","0349-2530280","446"],
-["Suresh","","",""],
-["Hishmat","Balhoo Ma","0345-3043285","299"],
-["Junaid","","",""],
-["Bhavish","Satram Das","0370-8623643","322"],
-["Sikandar Ali","Muhammad Essa","0325-2482926","31"],
-["Preetam","Hameero","0343-6901892","61"],
-["Shahi Kaloi","Abdul Sami","0306-8646366","40"]
-],
-
-"FOOD COMMITTEE": [
-["Hubdar","Shahnawaz","0344-2078112","481"],
-["Aijaz Ali","Abbas Ali","0343-0096409","219"],
-["Khalid khoso","","",""],
-["Zaheer","","",""],
-["Sadaqat Ali","Muhammad Alaf","0340-3595829","180"],
-["Sandesh","","",""],
-["Zaheer Rind","","",""],
-["Zaheer Junejo","","",""]
-]
-
-};
-
-const app = document.getElementById("app");
-
-Object.entries(committees).forEach(([name, rows], index) => {
-
-    const section = document.createElement("section");
-    section.className = "committee";
-    section.id = "c" + index;
-
-    section.innerHTML = `
-        <div style="text-align:center">
-            <h1>AYAZ MELO 2026</h1>
-            <p>19–21 DECEMBER 2026</p>
-        </div>
-
-        <h2>${name}</h2>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>S.No.</th>
-                    <th>Name</th>
-                    <th>Father's Name</th>
-                    <th>Contact Number</th>
-                    <th>Selected Serial No.</th>
-                    <th>Committee</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                ${rows.map((r,i) => `
-                    <tr>
-                        <td>${String(i+1).padStart(2,"0")}</td>
-                        <td>${r[0]}</td>
-                        <td>${r[1] || "Not Verified"}</td>
-                        <td>${r[2] || "Not Verified"}</td>
-                        <td>${r[3] || "Not Verified"}</td>
-                        <td>${name}</td>
-                    </tr>
-                `).join("")}
-            </tbody>
-        </table>
-
-        <div class="no-print" style="text-align:center">
-            <button onclick="printPDF(${index})">
-                Download ${name} PDF
-            </button>
-        </div>
-    `;
-
-    app.appendChild(section);
-});
-
-function printPDF(index) {
-
-    document.querySelectorAll(".committee")
-        .forEach(x => x.classList.remove("active"));
-
-    document.getElementById("c"+index)
-        .classList.add("active");
-
-    window.print();
-}
-
-</script>
-</body>
-</html>
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const roster={
+'STAGE COMMITTEE':['Sumaiya Mughal','Mahesh Kumar','Ali Nawaz','Noor udiin','Ali raza','Haseeb','Madan','Kamlesh','Muneer Ali','Parvesh','Danish','Kanwal Gul'],
+'MUMTAZ MIRZA COMMITTEE':['Sultan','Aftab','Raj Kumar','Umaid Ali','Azam','Bhesham','Sagar','Safeer Hussain','Fida Hussaiin','Hero Mal','Suneel Kumar','Sana','Shakeel','Urooj'],
+'STALL COMMITTEE':['Zameer Hussain','M. Tahir','Muzamil Hussain','Sadaqat','Yashpal','Abhijeet','Muzamil'],
+'RECEPTION COMMITTEE':['Niaz Rahookro','Dua Komal Hamirani','Javed Ali','Gaffar Ali','Syed Muzamil','Abdul Salam','Shakeel Ahmed','Dev Kumar','Shoaib Ahmed'],
+'REGISTRATION COMMITTEE':['Kainaat Hamirani','Humraz','Farman','Amjad','Umer Ali','Vishal Kumar','Riaz','Dolat','Bharat Kumar','Aneel Kumar'],
+'HALL MANAGEMENT COMMITTEE':['Mumtaz','Azhar Hussain','Farhan','Awaish','Dolat','Aneel Kumar','Asif Ali','Suresh','Hishmat','Junaid','Bhavish','Sikandar','Preetan','Shahi Kaloi','Zubairzulfiqar'],
+'FOOD COMMITTEE':['Hubdar','Aijaz','Khalid khoso','Zaheer','Sadaqat','Sandesh','Zaheer Rind','Zaheer Junejo']};
+const oldSelected={'Ali Nawaz':'67','Noor udiin':'65','Ali raza':'03','Haseeb':'22','Madan':'29','Kamlesh':'125','Muneer Ali':'75','Parvesh':'107','Kanwal Gul':'87','Raj Kumar':'109','Umaid Ali':'111','Azam':'184','Bhesham':'146','Fida Hussaiin':'180','Hero Mal':'137','Suneel Kumar':'181','Shakeel':'18','Sadaqat':'76','Yashpal':'206','Abhijeet':'137','Muzamil':'152','Javed Ali':'9','Gaffar Ali':'61','Syed Muzamil':'10','Abdul Salam':'45','Shakeel Ahmed':'141','Dev Kumar':'147','Shoaib Ahmed':'63','Farman':'81','Amjad':'28','Umer Ali':'69','Vishal Kumar':'134','Riaz':'71','Dolat':'15','Bharat Kumar':'156','Aneel Kumar':'78','Azhar Hussain':'150','Farhan':'94','Awaish':'129','Mumtaz':'','Suresh':'77','Hishmat':'112','Junaid':'149','Bhavish':'118','Sikandar':'02','Preetan':'34','Shahi Kaloi':'25'};
+const norm=s=>(s??'').toString().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+async function readFile(f){if(!f) return [];let ext=f.name.toLowerCase().split('.').pop();if(ext==='csv'){let t=await f.text();return Papa.parse(t,{header:true,skipEmptyLines:true}).data}if(ext==='pdf'){let buf=await f.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:buf}).promise,lines=[];for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),c=await page.getTextContent(),items=c.items;let rows={};for(let it of items){let y=Math.round(it.transform[5]);(rows[y]??=[]).push(it.str)}for(let y of Object.keys(rows).sort((a,b)=>b-a))lines.push(rows[y].join(' ').replace(/\s+/g,' ').trim())}return lines.filter(Boolean).map(line=>({_line:line}))}throw Error('Unsupported file type: '+f.name)}
+function get(o,keys){for(let k of keys){let key=Object.keys(o).find(x=>norm(x)===norm(k));if(key&&o[key]!=null&&String(o[key]).trim())return String(o[key]).trim()}return ''}
+function parseStatus(rows){let out=new Map();for(let r of rows){let line=r._line||Object.values(r).join(' ');let status='';if(/\boverage\b/i.test(line))status='OVERAGE';else if(/\bsecond\s*phase\b/i.test(line))status='SECOND PHASE';else if(/\babsent\b/i.test(line))status='ABSENT';else if(/\brejected\b/i.test(line))status='REJECTED';else if(/\bsuspicious\b/i.test(line))status='SUSPICIOUS';else if(/\bselected\b/i.test(line))status='SELECTED';if(!status)continue;let m=line.match(/^\s*(\d+)\s+(.+?)\s{2,}(.+?)\s{2,}/);if(m){let name=m[2].trim();out.set(norm(name),{status,serial:m[1]})}}return out}
+function parseSelected(rows){let out=new Map();for(let r of rows){if(r._line){let l=r._line;if(!/\bselected\b/i.test(l))continue;let m=l.match(/^\s*(\d+)\s+([A-Za-z][A-Za-z .'-]+?)\s{2,}/);if(m)out.set(norm(m[2]),m[1]);}else{let name=get(r,['full_name','name','Name']);let sn=get(r,['serial','s.no','sno','selected serial no','selection serial']);if(name&&sn)out.set(norm(name),sn)}}return out}
+function matchMaster(name,master){let n=norm(name);let exact=master.filter(x=>norm(x.name)===n);if(exact.length===1)return {row:exact[0],quality:'Exact'};if(exact.length>1)return {quality:'Duplicate match'};let partial=master.filter(x=>{let a=norm(x.name);return a&&n&&(a.includes(n)||n.includes(a))&&Math.min(a.length,n.length)>=5});if(partial.length===1)return {row:partial[0],quality:'Possible match'};if(partial.length>1)return {quality:'Ambiguous match'};return {quality:'No master match'}}
+function render(data){let app=document.getElementById('app');app.innerHTML='';Object.entries(data).forEach(([committee,rows],idx)=>{let sec=document.createElement('section');sec.className='committee';sec.id='comm'+idx;let counts={SELECTED:0,ABSENT:0,'SECOND PHASE':0,OVERAGE:0,'REVIEW / UNKNOWN':0};rows.forEach(r=>counts[r.status]!==undefined?counts[r.status]++:counts['REVIEW / UNKNOWN']++);sec.innerHTML=`<div class="committee-head"><h1>AYAZ MELO 2026</h1><p>19–21 December 2026</p></div><h2>${committee}</h2><div class="counts">${Object.entries(counts).map(([k,v])=>`<span class="pill">${k}: ${v}</span>`).join('')}<span class="pill">TOTAL: ${rows.length}</span></div><table><thead><tr><th>S.No.</th><th>Name</th><th>Father's Name</th><th>Contact Number</th><th>Selected Serial No.</th><th>Committee / Status</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${String(i+1).padStart(2,'0')}</td><td>${r.name}</td><td>${r.father||'—'}</td><td>${r.mobile||'—'}</td><td>${r.serial||'—'}</td><td><span class="tag ${r.status==='OVERAGE'?'overage':r.status==='ABSENT'?'absent':r.status==='SECOND PHASE'?'second':'selected'}">${r.status==='OVERAGE'?'OVERAGE (Eligible for Contribution)':r.status}</span>${r.note?`<br><small>${r.note}</small>`:''}</td></tr>`).join('')}</tbody></table><div class="toolbar no-print"><button class="btn" onclick="printOne(${idx})">Download / Print this Committee PDF</button></div>`;app.appendChild(sec)})}
+window.printOne=i=>{document.querySelectorAll('.committee').forEach(x=>x.classList.remove('printing'));document.getElementById('comm'+i).classList.add('printing');window.print()};
+document.getElementById('build').onclick=async()=>{let msg=document.getElementById('message');try{let [masterRows,selectedRows,statusRows]=await Promise.all([readFile(document.getElementById('master').files[0]),readFile(document.getElementById('selected').files[0]),readFile(document.getElementById('status').files[0])]);if(!masterRows.length||!selectedRows.length||!statusRows.length)throw Error('Please upload all three source files first.');let master=masterRows.map(r=>({name:get(r,['full_name','name']),father:get(r,['father_name','father name']),mobile:get(r,['mobile_whatsapp','mobile','contact','phone'])})).filter(x=>x.name);let selected=parseSelected(selectedRows),statuses=parseStatus(statusRows);let result={},stats={exact:0,possible:0,missing:0,excluded:0};for(let [committee,names] of Object.entries(roster)){result[committee]=[];for(let name of names){let fixed=name==='Zubair'?'Zubairzulfiqar':name;let found=matchMaster(fixed,master);let stat=statuses.get(norm(fixed))||statuses.get(norm(name));let sel=selected.get(norm(fixed))||selected.get(norm(name))||oldSelected[name]||'';let status=stat?.status||(sel?'SELECTED':'REVIEW / UNKNOWN');if(['REJECTED','SUSPICIOUS'].includes(status)){stats.excluded++;continue}if(found.quality==='Exact')stats.exact++;else if(found.quality==='Possible match')stats.possible++;else stats.missing++;let row=found.row||{};if(found.quality==='Possible match'||found.quality==='Duplicate match'||found.quality==='Ambiguous match')row={};result[committee].push({name:fixed,father:row.father||'',mobile:row.mobile||'',serial:status==='SELECTED'?(stat?.serial||sel):'',status,note:found.quality==='Exact'?'':found.quality==='No master match'?'No matching record in 469 master list':found.quality})}}
+// Explicit move: Zubair Zulfiqar must not remain in Stage; place only in Hall Management.
+result['STAGE COMMITTEE']=result['STAGE COMMITTEE'].filter(x=>norm(x.name)!=='zubairzulfiqar');
+msg.textContent=`Built committee lists. Master records: ${master.length}. Exact matches: ${stats.exact}. Possible/ambiguous matches flagged: ${stats.possible}. Missing matches: ${stats.missing}. Excluded rejected/suspicious: ${stats.excluded}.\nReview every flagged row before printing. Overage is displayed as Eligible for Contribution and is not treated as Selected.`;render(result)}catch(e){msg.textContent='ERROR: '+e.message}};
+</script></body></html>
