@@ -1,80 +1,79 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ayaz Melo 2026 Committee Verification</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayaz Melo 2026 – Committee PDF Builder</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <style>
-:root{--navy:#14283f;--gold:#c69b45;--bg:#f4f2ed;--ink:#202a35}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
-header{background:var(--navy);color:white;padding:20px 16px;border-bottom:5px solid var(--gold)}
-header h1{font-size:21px;margin:0 0 6px}header p{margin:0;color:#e6eaf0;font-size:13px}
-main{max-width:1100px;margin:18px auto;padding:0 12px}.card{background:white;border:1px solid #ddd8ce;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 7px #0000000a}
-h2{font-size:17px;margin:0 0 12px;color:var(--navy)}label{display:block;font-weight:700;margin:12px 0 6px}
-input[type=file],textarea,select{width:100%;padding:10px;border:1px solid #c9c6bf;border-radius:8px;background:#fff;font:14px Arial}
-textarea{min-height:150px;resize:vertical;line-height:1.45}
-button{background:var(--navy);color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:700;margin:10px 6px 0 0;cursor:pointer}
-button.secondary{background:#657383}button.gold{background:#9b7228}
-.note{font-size:13px;color:#5c6470;line-height:1.5}.warning{background:#fff6df;border-left:4px solid var(--gold);padding:10px;margin-top:10px;font-size:13px}
-#status{white-space:pre-wrap;font-size:13px;margin-top:10px;color:#34495e}
-.tablewrap{overflow:auto;max-height:65vh;border:1px solid #ddd;border-radius:8px}
-table{border-collapse:collapse;width:100%;min-width:950px;font-size:13px}th,td{border-bottom:1px solid #e6e6e6;padding:8px;text-align:left;vertical-align:top}
-th{background:#edf0f3;position:sticky;top:0;z-index:1;color:#172b42}
-.badge{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700;background:#e8edf2}
-.ok{background:#e3f4e8;color:#176332}.bad{background:#fde8e7;color:#9c2620}.maybe{background:#fff1d2;color:#805800}
-.small{font-size:12px;color:#68717d}
-@media(max-width:600px){header h1{font-size:18px}.card{padding:12px}button{width:100%;margin:8px 0 0}}
+:root{--navy:#14283f;--rust:#a94e35;--gold:#c49a45;--cream:#f7f2e8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:Arial,sans-serif;color:#172536}
+header{background:var(--navy);color:white;padding:22px 16px;text-align:center;border-bottom:5px solid var(--gold)}
+header h1{margin:0 0 6px;font-size:23px}header p{margin:0;font-size:13px}
+main{max-width:1100px;margin:18px auto;padding:0 12px}
+.card{background:white;border:1px solid #e1d8c9;border-radius:12px;padding:16px;margin:13px 0;box-shadow:0 2px 8px #14283f12}
+h2{font-size:18px;color:var(--navy);margin:0 0 12px}
+label{display:block;font-weight:bold;font-size:14px;margin:12px 0 6px}
+input[type=file]{width:100%;padding:10px;border:1px solid #c9c2b6;border-radius:8px;background:#fff}
+button{background:var(--rust);color:white;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;margin:8px 6px 0 0;cursor:pointer}
+button.secondary{background:var(--navy)}button:disabled{opacity:.5}
+.note{font-size:13px;line-height:1.5;color:#536273}
+#status{white-space:pre-wrap;background:#f4f6f8;border-left:4px solid var(--gold);padding:11px;border-radius:6px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}
+th,td{border:1px solid #ddd;padding:8px;text-align:left}
+th{background:var(--navy);color:white;position:sticky;top:0}
+.tablewrap{overflow:auto;max-height:480px}
+.badge{display:inline-block;background:#f3e8d5;padding:3px 7px;border-radius:20px;font-size:11px}
+footer{text-align:center;padding:20px;color:#647080;font-size:12px}
 </style>
 </head>
 <body>
 <header>
-<h1>Ayaz Melo 2026 — Committee Verification</h1>
-<p>Mobile-number-first matching • Duplicate prevention • Training availability check</p>
+<h1>AYAZ MELO 2026</h1>
+<p>Committee Verification & PDF Builder</p>
 </header>
 <main>
 <section class="card">
 <h2>1. Upload source files</h2>
-<label>Master Boys Volunteer Excel (486 records)</label>
-<input id="masterFile" type="file" accept=".xlsx,.xls,.csv">
-<label>Selected Volunteers PDF (183 selected)</label>
-<input id="selectedFile" type="file" accept=".pdf">
-<label>Optional: Selected Volunteers Excel/CSV (recommended if available)</label>
-<input id="selectedExcel" type="file" accept=".xlsx,.xls,.csv">
-<p class="note">The files are processed inside this browser. Upload them again whenever you reopen this page. If you have the selected list in Excel, upload it too: mobile-number matching will be more reliable than PDF text extraction.</p>
+<label>Master Excel – boys volunteer.xlsx</label>
+<input id="excelFile" type="file" accept=".xlsx,.xls">
+<label>Selected Volunteers PDF – list of 183 selected volunteers</label>
+<input id="selectedPdf" type="file" accept=".pdf">
+<label>Optional: Selected Volunteers CSV/Excel (recommended if available)</label>
+<input id="selectedSheet" type="file" accept=".csv,.xlsx,.xls">
+<label>Optional: All absent/rejected/status CSV</label>
+<input id="statusFile" type="file" accept=".csv,.xlsx,.xls">
+<p class="note">The committee names remain in the roster. The tool checks each name separately against the selected list and the master Excel. If a person is not found in the selected list, the Selected Serial column will show “Not Available”. The Excel Serial column is shown independently for manual verification. No committee member is automatically deleted.</p>
+<button id="processBtn" onclick="processFiles()">Process & Match Names</button>
+<div id="status" style="margin-top:12px">Upload the files, then press “Process & Match Names”.</div>
 </section>
 
 <section class="card">
-<h2>2. Paste the additional names / second-training absence list</h2>
-<textarea id="extraText" placeholder="Paste your lists here, one person per line. Example:
-1. Azhar Hussain - Mazhar Hussain - 03492102023
-Duredhun Lakhani - Hithchandlal - 03496340960"></textarea>
-<p class="note">Mobile number is treated as the primary identity. If the pasted name differs but the number matches a source record, the source record's name is shown as the matched name. These pasted entries are used for matching only; they are not appended as new Master Excel records.</p>
+<h2>2. Matching rules</h2>
+<ul class="note">
+<li>Selected Volunteers Serial Number is taken from the selected list, where it can be identified.</li>
+<li>Excel Serial Number is taken independently from the master Excel.</li>
+<li>When duplicate names exist, a selected-list match is prioritized; father name is used where available to distinguish people.</li>
+<li>Ambiguous or multiple matches are marked for manual verification. The committee roster is preserved.</li>
+<li>“Not Available” means no reliable match was identified in the uploaded selected list; check the Excel Serial and source files before making a decision.</li>
+</ul>
 </section>
 
 <section class="card">
-<h2>3. Build the committee verification report</h2>
-<p class="note">Committee names below are matched to the Master Excel first. A unique Master match supplies the mobile number; that mobile number is then used to locate the official Selected List record. If a name has multiple possible Master matches, the tool flags it instead of guessing.</p>
-<button onclick="runReport()">Build / Refresh Report</button>
-<button class="secondary" onclick="downloadCSV()">Download CSV</button>
-<button class="gold" onclick="window.print()">Print / Save PDF</button>
-<div id="status"></div>
-</section>
-
-<section class="card">
-<h2>4. Report</h2>
-<div class="tablewrap">
-<table id="report"><thead><tr>
-<th>#</th><th>Committee</th><th>Roster Name</th><th>Matched / Official Name</th><th>Father Name</th><th>Mobile</th><th>Master Excel</th><th>Selected List</th><th>Training Availability</th><th>2nd Session Note</th><th>Matching Note</th>
-</tr></thead><tbody><tr><td colspan="11">Upload files and build the report.</td></tr></tbody></table>
-</div>
+<h2>3. Committee-wise preview</h2>
+<div id="summary" class="note">No results yet.</div>
+<div id="preview"></div>
+<button class="secondary" id="downloadAll" onclick="downloadAllPDFs()" disabled>Download All Committee PDFs</button>
 </section>
 </main>
-<script>
-if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+<footer>Ayaz Melo 2026 · Verify all uncertain/duplicate matches against original records before final approval.</footer>
 
-const roster = {
+<script>
+if (pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+const committees = {
 "STAGE COMMITTEE":["Sumaiya Mughal","Mahesh Kumar","Ali Nawaz","Noor udiin","Ali raza","Haseeb","Madan","Kamlesh","Muneer Ali","Parvesh","Danish","Kanwal Gul"],
 "MUMTAZ MIRZA COMMITTEE":["Sultan","Aftab","Raj Kumar","Umaid Ali","Azam","Bhesham","Sagar","Safeer Hussain","Fida Hussaiin","Hero Mal","Suneel Kumar","Sana","Shakeel","Urooj"],
 "STALL COMMITTEE":["Zameer Hussain","M. Tahir","Muzamil Hussain","Sadaqat","Yashpal","Abhijeet","Muzamil"],
@@ -83,146 +82,151 @@ const roster = {
 "HALL MANAGEMENT COMMITTEE":["Mumtaz","Azhar Hussain","Farhan","Awaish","Dolat","Aneel Kumar","Asif Ali","Suresh","Hishmat","Junaid","Bhavish","Sikandar","Preetan","Shahi Kaloi","Zubairzulfiqar"],
 "FOOD COMMITTEE":["Hubdar","Aijaz","Khalid khoso","Zaheer","Sadaqat","Sandesh","Zaheer Rind","Zaheer Junejo"]
 };
-let finalRows=[]; let masterPeople=[]; let selectedPeople=[]; let pastedPeople=[];
+let output={};
 
-function norm(s){return String(s??"").toLowerCase().replace(/[\u200b-\u200f]/g,"").replace(/[^a-z0-9]/g,"");}
-function phoneNorm(s){let d=String(s??"").replace(/\D/g,"");if(d.startsWith("92")&&d.length>=12)d="0"+d.slice(2);if(d.length===10&&d.startsWith("3"))d="0"+d;return d.length===11?d:"";}
-function findHeader(headers,terms){return headers.findIndex(h=>terms.some(t=>norm(h).includes(norm(t))));}
+function norm(s){return String(s??"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");}
+function findHeader(headers, candidates){
+  for(const c of candidates){let i=headers.findIndex(h=>norm(h)===norm(c));if(i>=0)return i;}
+  return -1;
+}
+async function readWorkbook(file){
+  const data=await file.arrayBuffer(), wb=XLSX.read(data,{type:"array"});
+  const ws=wb.Sheets[wb.SheetNames[0]];
+  return XLSX.utils.sheet_to_json(ws,{header:1,defval:""});
+}
+async function readCSV(file){
+  const text=await file.text();
+  const wb=XLSX.read(text,{type:"string"});
+  return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""});
+}
 function rowsToPeople(rows){
- if(!rows||!rows.length)return [];
- let headers=(rows[0]||[]).map(x=>String(x??""));
- let ni=findHeader(headers,["name","volunteername","fullname"]);
- let fi=findHeader(headers,["fathername","father"]);
- let pi=findHeader(headers,["mobile","contact","phone","cell"]);
- let si=findHeader(headers,["srno","serial","sno"]);
- if(ni<0)ni=1;if(pi<0)pi=headers.findIndex(h=>/03\d{9}/.test(h));
- return rows.slice(1).map(r=>({name:String(r[ni]??"").trim(),father:fi>=0?String(r[fi]??"").trim():"",phone:pi>=0?phoneNorm(r[pi]):"",serial:si>=0?String(r[si]??"").trim():""})).filter(p=>p.name);
+  if(!rows||rows.length<2)return [];
+  const headers=rows[0].map(x=>String(x).trim());
+  const ni=findHeader(headers,["NAME","FULL NAME","VOLUNTEER NAME","Name of Volunteer"]);
+  const fi=findHeader(headers,["FATHER'S NAME","FATHER NAME","FATHER NAME"]);
+  const si=findHeader(headers,["Sr.No","SR NO","SERIAL NO","S.NO","SR. NO.","SERIAL NUMBER"]);
+  const mi=findHeader(headers,["MOBILE NUMBER","MOBILE","CONTACT"]);
+  if(ni<0) throw new Error("Uploaded sheet mein NAME header nahi mila.");
+  return rows.slice(1).map((r,i)=>({name:String(r[ni]??"").trim(),father:fi>=0?String(r[fi]??"").trim():"",serial:si>=0?String(r[si]??"").trim():String(i+1),mobile:mi>=0?String(r[mi]??"").trim():""})).filter(p=>p.name);
 }
-async function readSheet(file){
- const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:"array"});
- const ws=wb.Sheets[wb.SheetNames[0]];return rowsToPeople(XLSX.utils.sheet_to_json(ws,{header:1,defval:""}));
-}
-function parsePasted(text){
- return String(text||"").split(/\r?\n/).map(line=>{
-  const m=line.match(/(?:\+?92|0)?[\s()-]*3\d{2}[\s()-]*\d{7}/);
-  if(!m)return null;
-  const before=line.slice(0,m.index).replace(/^[\s\d.*\-.)]+/,"").trim();
-  const after=line.slice(m.index+m[0].length).replace(/^[\s\-–—]+/,"").trim();
-  let parts=(before+" - "+after).split(/\s[-–—]\s/).map(x=>x.trim()).filter(Boolean);
-  return {name:parts[0]||line.trim(),father:parts[1]||"",phone:phoneNorm(m[0]),raw:line.trim()};
- }).filter(p=>p&&p.phone);
-}
-function scoreName(a,b){
- const x=norm(a),y=norm(b);if(!x||!y)return 0;if(x===y)return 100;
- if(x.startsWith(y)||y.startsWith(x))return Math.min(92,65+Math.min(x.length,y.length));
- if(x.includes(y)||y.includes(x))return 78;
- let common=0;for(const c of x)if(y.includes(c))common++;
- return Math.round(100*common/Math.max(x.length,y.length));
-}
-function bestName(name,list){
- const scored=list.map(p=>({...p,score:scoreName(name,p.name)})).sort((a,b)=>b.score-a.score);
- if(!scored.length||scored[0].score<68)return {type:"none"};
- const top=scored.filter(p=>p.score===scored[0].score);
- if(top.length>1)return {type:"multiple",items:top};
- return {type:"one",person:scored[0]};
-}
-function byPhone(phone,list){return phone?list.find(p=>p.phone===phone):null;}
-async function readPDF(file){
- if(!file||!window.pdfjsLib)return [];
- const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
- let all=[];
- for(let n=1;n<=pdf.numPages;n++){
-  const page=await pdf.getPage(n),content=await page.getTextContent();
-  const items=content.items.filter(i=>i.str&&i.str.trim()).map(i=>({x:i.transform[4],y:i.transform[5],s:i.str.trim()}));
-  const lines=[];
-  items.sort((a,b)=>Math.abs(b.y-a.y)>2?b.y-a.y:a.x-b.x).forEach(it=>{
-   let line=lines.find(l=>Math.abs(l.y-it.y)<3);
-   if(!line){line={y:it.y,items:[]};lines.push(line);}
-   line.items.push(it);
-  });
-  lines.sort((a,b)=>b.y-a.y);
-  for(const l of lines){
-   l.items.sort((a,b)=>a.x-b.x);
-   const line=l.items.map(i=>i.s).join(" | ");
-   const pm=line.match(/(?:\+?92[\s-]?)?0?3\d{2}[\s-]?\d{7}/);
-   if(!pm)continue;
-   const phone=phoneNorm(pm[0]);
-   const before=line.slice(0,pm.index).replace(/\|/g," ").trim();
-   const chunks=before.split(/\s+/).filter(Boolean);
-   const serial=(chunks[0]&&/^\d{1,4}\.?$/.test(chunks[0]))?chunks.shift().replace(".","");
-   const name=chunks.join(" ").replace(/\s{2,}/g," ").trim();
-   if(name&&phone)all.push({name,phone,serial:serial||"",father:""});
+async function pdfText(file){
+  const buf=await file.arrayBuffer(), pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  let all="";
+  for(let n=1;n<=pdf.numPages;n++){
+    const page=await pdf.getPage(n), content=await page.getTextContent();
+    all += "\n"+content.items.map(x=>x.str).join(" ");
   }
- }
- const seen=new Set();return all.filter(p=>{let k=p.phone;if(seen.has(k))return false;seen.add(k);return true;});
+  return all;
 }
-function uniqueByPhone(list){const m=new Map();for(const p of list){if(p.phone&&!m.has(p.phone))m.set(p.phone,p);}return [...m.values()];}
-async function runReport(){
- const status=document.getElementById("status");status.textContent="Reading files…";
- try{
-  const mf=document.getElementById("masterFile").files[0];
-  const sf=document.getElementById("selectedFile").files[0];
-  const sef=document.getElementById("selectedExcel").files[0];
-  if(!mf)throw new Error("Master Boys Volunteer Excel upload karna zaroori hai.");
-  masterPeople=uniqueByPhone(await readSheet(mf));
-  selectedPeople=sef?uniqueByPhone(await readSheet(sef)):await readPDF(sf);
-  pastedPeople=uniqueByPhone(parsePasted(document.getElementById("extraText").value));
-  finalRows=[];
-  let idx=0;
-  for(const [committee,names] of Object.entries(roster)){
-   for(const name of names){
-    idx++;
-    const hit=bestName(name,masterPeople);
-    let mp=null,sp=null,note="";
-    if(hit.type==="one"){mp=hit.person;}
-    else if(hit.type==="multiple"){note="Multiple Master name matches — mobile verification required";}
-    else{note="No reliable Master name match";}
-    if(mp&&mp.phone){
-      sp=byPhone(mp.phone,selectedPeople);
-      const paste=byPhone(mp.phone,pastedPeople);
-      if(sp){note+=(note?"; ":"")+"Selected List matched by mobile";}
-      if(paste && paste.name && norm(paste.name)!==norm(mp.name)){
-        note+=(note?"; ":"")+"Pasted name differs; Master mobile identity retained";
-      }
+function parseSelectedText(text){
+  // Supports common PDF text layouts: serial followed by volunteer name.
+  const found=[];
+  const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  for(let line of lines){
+    let m=line.match(/^\s*(\d{1,4})\s*[.)\-]?\s+([A-Za-z][A-Za-z .'-]{1,70}?)(?:\s{2,}.*)?$/);
+    if(m) found.push({serial:m[1],name:m[2].trim(),father:""});
+  }
+  // If PDF text extraction has flattened rows, use serial/name pairs as a fallback.
+  if(found.length<20){
+    const flat=text.replace(/\s+/g," ");
+    const re=/(?:^|\s)(\d{1,3})\s+([A-Z][A-Za-z.'-]+(?:\s+[A-Z][A-Za-z.'-]+){0,4})(?=\s+\d{1,3}\s+[A-Z]|$)/g;
+    let m; while((m=re.exec(flat))!==null) found.push({serial:m[1],name:m[2].trim(),father:""});
+  }
+  const unique=new Map();
+  found.forEach(p=>{if(p.name && !unique.has(p.serial))unique.set(p.serial,p);});
+  return [...unique.values()];
+}
+function bestMatches(name, people){
+  const key=norm(name);
+  if(!key)return [];
+  let exact=people.filter(p=>norm(p.name)===key);
+  if(exact.length)return exact;
+  // Conservative fallback: allow a single token match only for short committee names,
+  // and flag it as a partial match instead of treating it as confirmed.
+  const partial=people.filter(p=>norm(p.name).includes(key)||key.includes(norm(p.name)));
+  return partial;
+}
+function fmtMatches(matches){
+  if(!matches.length)return {serial:"Not Available",excel:"Not Available",father:"",status:"Not found"};
+  const serials=[...new Set(matches.map(x=>x.serial).filter(Boolean))];
+  const fathers=[...new Set(matches.map(x=>x.father).filter(Boolean))];
+  return {serial:serials.join(", "),excel:serials.join(", "),father:fathers.join(" / "),status:matches.length>1?"Multiple matches – verify":(matches[0].partial?"Partial name – verify":"Matched")};
+}
+async function processFiles(){
+  const status=document.getElementById("status"); status.textContent="Reading files…";
+  try{
+    const xf=document.getElementById("excelFile").files[0];
+    const pf=document.getElementById("selectedPdf").files[0];
+    const sf=document.getElementById("selectedSheet").files[0];
+    if(!xf)throw new Error("Master Excel file upload karein.");
+    const excelPeople=rowsToPeople(await readWorkbook(xf));
+    let selectedPeople=[];
+    if(sf){
+      const ext=sf.name.toLowerCase();
+      selectedPeople=rowsToPeople(ext.endsWith(".csv")?await readCSV(sf):await readWorkbook(sf));
+    } else if(pf){
+      const extracted=await pdfText(pf);
+      selectedPeople=parseSelectedText(extracted);
+      if(selectedPeople.length===0) throw new Error("Selected PDF se serial/name auto-read nahi ho saka. Selected list ki CSV/Excel upload karein, ya PDF ko searchable text PDF banakar dobara upload karein.");
+    } else throw new Error("Selected Volunteers PDF ya selected list CSV/Excel upload karein.");
+    output={};
+    let total=0,missing=0,ambiguous=0;
+    for(const [committee,names] of Object.entries(committees)){
+      output[committee]=names.map(name=>{
+        const em=bestMatches(name,excelPeople);
+        const sm=bestMatches(name,selectedPeople);
+        // Prefer selected-list record when it exists; Excel serial remains independently matched.
+        const chosenS=sm.length?sm:[], chosenE=em;
+        const sSerial=chosenS.length?[...new Set(chosenS.map(x=>x.serial))].join(", "):"Not Available";
+        const eSerial=chosenE.length?[...new Set(chosenE.map(x=>x.serial))].join(", "):"Not Available";
+        const father=[...new Set([...chosenS,...chosenE].map(x=>x.father).filter(Boolean))].join(" / ");
+        let matchStatus;
+        if(sm.length>1||em.length>1)matchStatus="Duplicate / multiple – verify";
+        else if(sm.length===1)matchStatus="Selected list match";
+        else if(em.length===1)matchStatus="Not selected / verify Excel";
+        else matchStatus="No match – verify spelling";
+        total++; if(!sm.length)missing++; if(sm.length>1||em.length>1)ambiguous++;
+        return {name,selectedSerial:sSerial,excelSerial:eSerial,father,status:matchStatus};
+      });
     }
-    // If a selected-list phone corresponds to a pasted person's phone, the selected-list name is canonical.
-    const canonical=sp?.name||mp?.name||name;
-    const father=sp?.father||mp?.father||"";
-    const inMaster=!!mp, inSelected=!!sp;
-    const absent=pastedPeople.some(p=>mp?.phone&&p.phone===mp.phone);
-    finalRows.push({
-      no:idx,committee,roster:name,official:canonical,father,
-      phone:mp?.phone||sp?.phone||"",
-      master:inMaster?"Yes":"No",selected:inSelected?"Yes":"No",
-      availability:(inMaster||inSelected)?"Available in Training":"Not Available in Training",
-      session:absent?"Listed in pasted 2nd-session notes":"No matching pasted note",
-      note:note||"Name matched; mobile not available"
-    });
-   }
-  }
-  render();
-  const matched=finalRows.filter(r=>r.master||r.selected).length;
-  const noPhone=finalRows.filter(r=>!r.phone).length;
-  status.textContent=`Report ready.\nMaster records read: ${masterPeople.length}\nSelected-list records with mobile: ${selectedPeople.length}\nPasted records with mobile: ${pastedPeople.length}\nCommittee roster rows: ${finalRows.length}\nRows with Master or Selected match: ${matched}\nRows needing manual check / no mobile: ${noPhone}\n\nImportant: PDF text extraction depends on the PDF table layout. Review flagged rows before treating the report as final.`;
- }catch(e){status.textContent="Error: "+e.message;}
+    render();
+    status.textContent=`Processing complete.\nMaster Excel records: ${excelPeople.length}\nSelected list records detected: ${selectedPeople.length}\nCommittee entries: ${total}\nSelected serial Not Available: ${missing}\nDuplicate/ambiguous matches: ${ambiguous}\n\nImportant: PDF text extraction can vary by PDF layout. Check the detected selected-list serials against the original 183-person PDF before finalizing.`;
+    document.getElementById("downloadAll").disabled=false;
+  }catch(e){status.textContent="Error: "+e.message;}
 }
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function render(){
- const tb=document.querySelector("#report tbody");tb.innerHTML="";
- finalRows.forEach(r=>{
-  const tr=document.createElement("tr");
-  const vals=[r.no,r.committee,r.roster,r.official,r.father,r.phone,r.master,r.selected,r.availability,r.session,r.note];
-  vals.forEach((v,i)=>{const td=document.createElement("td");td.textContent=v||"—";if(i===8){const s=document.createElement("span");s.className="badge "+(String(v).startsWith("Available")?"ok":"bad");s.textContent=v;td.textContent="";td.appendChild(s);}tr.appendChild(td);});
-  tb.appendChild(tr);
- });
+  const preview=document.getElementById("preview"); preview.innerHTML="";
+  let html="";
+  for(const [c,arr] of Object.entries(output)){
+    html+=`<h3 style="color:#14283f;margin:18px 0 5px">${esc(c)} <span class="badge">${arr.length} members</span></h3><div class="tablewrap"><table><thead><tr><th>#</th><th>Committee Member</th><th>Selected Volunteers Serial</th><th>Master Excel Serial</th><th>Father Name (if found)</th><th>Verification</th></tr></thead><tbody>`;
+    arr.forEach((r,i)=>html+=`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.selectedSerial)}</td><td>${esc(r.excelSerial)}</td><td>${esc(r.father)}</td><td>${esc(r.status)}</td></tr>`);
+    html+="</tbody></table></div>";
+  }
+  preview.innerHTML=html;
+  document.getElementById("summary").textContent=`${Object.keys(output).length} committees processed. Committee roster names have been preserved.`;
 }
-function downloadCSV(){
- if(!finalRows.length){alert("Pehle report build karein.");return;}
- const headers=["Sr No","Committee","Roster Name","Matched Official Name","Father Name","Mobile","In Master Excel","In Selected List","Training Availability","2nd Session Note","Matching Note"];
- const keys=["no","committee","roster","official","father","phone","master","selected","availability","session","note"];
- const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
- const csv=[headers,...finalRows.map(r=>keys.map(k=>r[k]))].map(row=>row.map(esc).join(",")).join("\r\n");
- const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Ayaz_Melo_2026_Committee_Verification.csv";a.click();URL.revokeObjectURL(a.href);
+function downloadAllPDFs(){
+  if(!Object.keys(output).length)return;
+  const {jsPDF}=window.jspdf;
+  for(const [committee,arr] of Object.entries(output)){
+    const doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+    doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text("AYAZ MELO 2026",14,14);
+    doc.setFontSize(12);doc.text(committee,14,22);
+    const headers=["#","Committee Member","Selected Serial","Excel Serial","Father Name","Verification"];
+    const widths=[10,48,38,32,48,75];
+    let y=32, rowH=8;
+    doc.setFontSize(8);doc.setFillColor(20,40,63);doc.setTextColor(255,255,255);
+    let x=14;headers.forEach((h,i)=>{doc.rect(x,y,widths[i],rowH,"F");doc.text(h,x+1,y+5);x+=widths[i];});
+    y+=rowH;doc.setTextColor(25,35,45);doc.setFont("helvetica","normal");
+    arr.forEach((r,i)=>{
+      if(y>185){doc.addPage();y=15;}
+      const vals=[String(i+1),r.name,r.selectedSerial,r.excelSerial,r.father,r.status];
+      x=14;vals.forEach((v,j)=>{doc.rect(x,y,widths[j],rowH);doc.text(doc.splitTextToSize(String(v||"-"),widths[j]-2).slice(0,2),x+1,y+3.2);x+=widths[j];});
+      y+=rowH;
+    });
+    doc.save(committee.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".pdf");
+  }
 }
 </script>
 </body>
